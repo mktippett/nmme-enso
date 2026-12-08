@@ -678,7 +678,7 @@ def plot_strength_probabilities(ds, start, avail, spec, now_idx, date_suffix):
     ax.set_xlim(-0.5, len(x) - 0.5)
     ax.grid(axis="y", visible=True, alpha=0.3)
 
-    fig.suptitle(f"ENSO Strength Probabilities (issued {start[now_idx]:%B %Y})", x=0.44, y=1.0, fontsize=18, fontweight="bold")
+    fig.suptitle(f"ENSO Strength Probabilities (init {_fmt_init(start[now_idx])})", x=0.44, y=1.0, fontsize=18, fontweight="bold")
     ax.set_title("Based on the NMME MMM and historical performance", fontsize=12)
 
     # Legend order matches the CPC chart: El Niño strongest-to-weakest, then

@@ -568,9 +568,11 @@ replaced the initial Monte Carlo probability estimate with an analytic one
    `edgecolor=STRENGTH_RED_EDGE`) — matching the CPC chart's left-to-right
    La Niña/Neutral/El Niño bar order, confirmed by sampling swatch and bar
    pixel colors from a CPC chart screenshot (see Constants).
-6. **Title/labels**: `fig.suptitle(f"ENSO Strength Probabilities (issued
-   {start[now_idx]:%B %Y})")` (bold, no "NOAA CPC" prefix — this is an
-   NMME-based figure, not a CPC product) and `ax.set_title("Based on the NMME
+6. **Title/labels**: `fig.suptitle(f"ENSO Strength Probabilities (init
+   {_fmt_init(start[now_idx])})")`, e.g. "(init Dec 1, 2026)" (bold, no
+   "NOAA CPC" prefix — this is an NMME-based figure, not a CPC product; the
+   init date, not CPC's "issued <Month YYYY>", per user request 2026-12-08 to
+   sound less official) and `ax.set_title("Based on the NMME
    MMM and historical performance")` as the subtitle (replacing the CPC
    chart's "based on thresholds in ERSSTv6 Relative Niño-3.4 index/RONI",
    since this figure's basis is the forecast + error covariance, not an
