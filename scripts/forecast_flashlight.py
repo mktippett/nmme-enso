@@ -216,7 +216,7 @@ def write_table(beams, obs, start, i0, i1, models):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--first-init", default="2025-11", help="First initialization (YYYY-MM).")
-    parser.add_argument("--last-init", default="2026-11", help="Last initialization (YYYY-MM).")
+    parser.add_argument("--last-init", default="2026-12", help="Last initialization (YYYY-MM).")
     parser.add_argument("--trail", action="store_true", help="Keep earlier inits' MMM lines and 5-95%% bands as faded gray traces.")
     parser.add_argument("--table-only", action="store_true", help="Write the LaTeX/PDF table only; skip the GIF.")
     args = parser.parse_args()

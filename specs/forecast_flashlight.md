@@ -1,6 +1,6 @@
 # forecast_flashlight.py — Behavioral Specification
 
-> Last reviewed against code: 2026-11-19
+> Last reviewed against code: 2026-12-08
 
 ## Purpose
 
@@ -17,7 +17,7 @@ between frames). Exploratory/monitoring, not a manuscript figure.
 
 | File | Relevant variables | Filters applied |
 |------|--------------------|-----------------|
-| `config.STORE_SST` via `config.load_nino34_verification()` | `ssta_rel(model, S, M, L)`, `obsa(S, L)` | Inits `--first-init` … `--last-init` (default 2025-11 … 2026-11); per init, models with non-NaN lead-0 forecast (`latest_forecast._available_models`) |
+| `config.STORE_SST` via `config.load_nino34_verification()` | `ssta_rel(model, S, M, L)`, `obsa(S, L)` | Inits `--first-init` … `--last-init` (default 2025-11 … 2026-12); per init, models with non-NaN lead-0 forecast (`latest_forecast._available_models`) |
 | `config.ERSSTV5_NC` via `config._obs_index_anomalies()` | `n34_anom(time)`, `rel_anom(time)` (1991-2020 monthly climatology) | Plotted only within the fixed x-window |
 | `config.rel_scaling_factor(ds)` | seasonal factor `(model, month, L)` | — |
 
@@ -86,7 +86,7 @@ between frames). Exploratory/monitoring, not a manuscript figure.
 | `BAND_QUANTILES` | (0.05,0.95), (0.15,0.85), (0.25,0.75) | Match the reference NMME ENSO Outlook GIF's 90/70/50% ranges |
 | Spread method | Gaussian MMM ± hindcast-error sd | User's choice (2026-10-19) over pooled-member quantiles: the calibrated synthetic spread already used in `latest_forecast` |
 | Index | n34r seasonal (ERSSTv5 obs) | User's choice (2026-10-19) over CPC RONI obs or standard Niño-3.4: keeps obs and forecast on the project's own definition |
-| `--first-init` / `--last-init` defaults | 2025-11 / 2026-11 | User request (initially Feb 2026 to match the reference; moved to Nov 2025 the same day) |
+| `--first-init` / `--last-init` defaults | 2025-11 / 2026-12 | User request (initially Feb 2026 to match the reference; moved to Nov 2025 the same day) |
 | Trail default | off | User chose "pure flashlight"; the faded trail was added afterward as an option rather than replacing the default, at user request |
 | `TRAIL_COLOR`, `TRAIL_BAND_ALPHA`, `TRAIL_LINE_ALPHA` | "0.5", 0.11, 0.5 | Cosmetic; tuned with the user (gray, then "a little darker" from 0.07/0.35) |
 | `FRAME_MS`, `LAST_FRAME_HOLD` | 1000 ms, 3 | Cosmetic |
@@ -106,8 +106,10 @@ between frames). Exploratory/monitoring, not a manuscript figure.
   models — same as the plume figures (see `latest_forecast` MMM lead-9
   policy). The table shows this directly ("--" in those model rows) and its
   note states it.
-- **Model missing from the latest init.** At the 2026-11 init GEOSS2S was
-  not yet in the store, so that MMM is 5 models; rerun once it arrives.
+- **Model missing from the latest init.** At the 2026-11 and 2026-12 inits
+  GEOSS2S (and SPEAR) were not in the store — both end at 2026-10 — so those
+  MMMs are 5 models; rerun once they arrive (see `specs/latest_forecast.md`
+  Open Items).
 - **Positional init range.** Inits are `range(i0, i1 + 1)` over S positions;
   valid because the store's S axis is a contiguous monthly sequence
   (all-NaN starts remain as coordinates rather than gaps).
@@ -165,3 +167,4 @@ print("ok")
 | 2026-10-19 | `beam()` now also returns `sd` (per-lead hindcast-error sd) for `forecast_flashlight_video.py`; comment documenting `int(L)` on NMME's 0.5-offset lead labels. No change to GIF output. | ✓ |
 | 2026-11-13 | Default `--last-init` 2026-10 → 2026-11 (new NMME init). Regenerated both GIFs (now 13 frames); removed the stale `_2025-11_2026-10` outputs. No method change. | ✓ |
 | 2026-11-19 | New `write_table()` → `_table.tex`/`.pdf` (inits × models + MMM by target season, Observed row), written every run; new `--table-only` flag. `beam()` additionally returns `model_mean`; GIF values unchanged (not regenerated). Fixed stale 2026-10 default in Constants table. | ✓ |
+| 2026-12-08 | Default `--last-init` 2026-11 → 2026-12 (new NMME init). Regenerated both GIFs and the table (14 inits); removed the stale `_2025-11_2026-11` outputs. No method change. | ✓ |

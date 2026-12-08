@@ -1,6 +1,6 @@
 # forecast_flashlight_video.py — Behavioral Specification
 
-> Last reviewed against code: 2026-11-13
+> Last reviewed against code: 2026-12-08
 
 ## Purpose
 
@@ -16,7 +16,7 @@ scoring. Exploratory/outreach prototype, not a manuscript figure.
 
 | File | Relevant variables | Filters applied |
 |------|--------------------|-----------------|
-| `config.load_nino34_verification()` (via `forecast_flashlight.beam`) | `ssta_rel`, `obsa` | Inits `--first-init` … `--last-init` (default 2025-05 … 2026-11); available models per init |
+| `config.load_nino34_verification()` (via `forecast_flashlight.beam`) | `ssta_rel`, `obsa` | Inits `--first-init` … `--last-init` (default 2025-05 … 2026-12); available models per init |
 | `config.ERSSTV5_NC` (via `forecast_flashlight.obs_n34r_seasonal`) | `n34_anom`, `rel_anom` | Path drawn within the fixed x-window |
 
 All forecast and observed quantities come from `forecast_flashlight.py`'s
@@ -165,3 +165,4 @@ print("ok")
 |------|-------------|--------------|
 | 2026-10-19 | Initial prototype `scripts/forecast_flashlight_video.py`. Iterated with user the same day: hit-dot scoring (lead-3 PIT classes + tally) replaced by the lit-path-ahead encoding; afterglow given a nonzero floor and switched from sum to max; pauses replaced by constant-speed linear interpolation; default first init 2025-11 → 2025-05; rotated flashlight glyph added (scale 1.6 → 1.2). | ✓ |
 | 2026-11-13 | Default `--last-init` 2026-10 → 2026-11 (new NMME init). Regenerated the MP4 (631 frames, 21.0 s); removed the stale `_2025-05_2026-10` output. No rendering change. | ✓ |
+| 2026-12-08 | Default `--last-init` 2026-11 → 2026-12 (new NMME init). Regenerated the MP4 (661 frames, 22.0 s); removed the stale `_2025-05_2026-11` output. No rendering change. | ✓ |
