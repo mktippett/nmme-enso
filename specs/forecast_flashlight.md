@@ -29,6 +29,8 @@ between frames). Exploratory/monitoring, not a manuscript figure.
 | `plots/forecast_flashlight/n34r_seasonal_<first>_<last>_trail.gif` (`--trail`) | As above plus every earlier init's MMM line and 5–95% band in faded gray, beneath the current beam | GIF, same |
 | `plots/forecast_flashlight/n34r_seasonal_<first>_<last>_table.tex` / `.pdf` | Table backing the GIF: columns = target season (two-level header, year of center month), row blocks = init, each block one row per store model (fixed order) + bold MMM; Observed row on top; explanatory note below. Written every run; `--table-only` skips the GIF | LaTeX `longtable`, letter landscape; PDF via `latexmk` if on PATH (aux files cleaned) |
 
+Both GIFs carry the shared provenance mark (`config.add_source_mark(fig)`: `github.com/mktippett/nmme-enso · <generation date>`, 6.5 pt gray, figure bottom-right), added once after `plt.subplots` — it is a figure-level artist, so it survives `ax.clear()` in `draw()` and appears on every frame. No file metadata: `PillowWriter` writes none, and inserting it afterward would re-encode every frame. The table (LaTeX) has no mark. See `specs/latest_forecast.md` Constants for the mark's rationale.
+
 ## Algorithm
 
 1. **Load.** `ds = config.load_nino34_verification()`; resolve the first/last
@@ -168,3 +170,4 @@ print("ok")
 | 2026-11-13 | Default `--last-init` 2026-10 → 2026-11 (new NMME init). Regenerated both GIFs (now 13 frames); removed the stale `_2025-11_2026-10` outputs. No method change. | ✓ |
 | 2026-11-19 | New `write_table()` → `_table.tex`/`.pdf` (inits × models + MMM by target season, Observed row), written every run; new `--table-only` flag. `beam()` additionally returns `model_mean`; GIF values unchanged (not regenerated). Fixed stale 2026-10 default in Constants table. | ✓ |
 | 2026-12-08 | Default `--last-init` 2026-11 → 2026-12 (new NMME init). Regenerated both GIFs and the table (14 inits); removed the stale `_2025-11_2026-11` outputs. No method change. | ✓ |
+| 2026-12-08 | Shared provenance mark (`config.add_source_mark`) added to the GIF figure; both GIFs regenerated. Visual only, no value change. | ✓ |

@@ -28,8 +28,10 @@ This script adds no statistics, only rendering.
 
 | File | Contents | Format |
 |------|----------|--------|
-| `plots/forecast_flashlight/n34r_seasonal_<first>_<last>_nightwalk.mp4` | Night-walk animation | MP4 (H.264, yuv420p, CRF 20), 1280×720, 30 fps; ≈ (n_inits−1)·1 s + 3 s (default 19 inits: 631 frames, 21.0 s) |
-| `--stills T1,T2,… --stills-dir DIR` | Single frames at issue-time values T (0 = first issue; fractional = interpolated) instead of the video | PNG `still_<T>.png` |
+| `plots/forecast_flashlight/n34r_seasonal_<first>_<last>_nightwalk.mp4` | Night-walk animation | MP4 (H.264, yuv420p, CRF 20), 1280×720, 30 fps; ≈ (n_inits−1)·1 s + 3 s (default 20 inits: 661 frames, 22.0 s); container `comment` tag = `config.source_mark_text()` (via `FFMpegWriter(metadata=...)`) |
+| `--stills T1,T2,… --stills-dir DIR` | Single frames at issue-time values T (0 = first issue; fractional = interpolated) instead of the video | PNG `still_<T>.png`, with `metadata=config.png_metadata()` (`Source`/`Comment` text chunks) |
+
+Every frame carries the shared provenance mark (`config.add_source_mark(fig, color="0.6")`: `github.com/mktippett/nmme-enso · <generation date>`, 6.5 pt, figure bottom-right, clear of the bottom-left path legend) — lighter than the white-background figures' `"0.5"` so it reads on `BG`. See `specs/latest_forecast.md` Constants for the mark's rationale.
 
 ## Algorithm
 
@@ -84,7 +86,7 @@ prototyping on 2026-10-19; none affects the forecast statistics.
 
 | Name | Value | Why |
 |------|-------|-----|
-| `--first-init` / `--last-init` | 2025-05 / 2026-10 | User request (start May 2025; covers the weak 2025 La Niña into the 2026 El Niño) |
+| `--first-init` / `--last-init` | 2025-05 / 2026-12 | User request (start May 2025; covers the weak 2025 La Niña into the 2026 El Niño) |
 | `SECONDS_PER_ISSUE`, `FINAL_HOLD_S`, `FPS` | 1.0, 3.0, 30 | User asked for smooth progress instead of pauses; final hold so the last forecast can be read |
 | `DENSITY_SCALE` | 0.9 | Tone-map scale; fixed across frames so dimming reflects uncertainty |
 | `SD_SOURCE` | 0.04 °C | Lens width; visual only |
@@ -166,3 +168,4 @@ print("ok")
 | 2026-10-19 | Initial prototype `scripts/forecast_flashlight_video.py`. Iterated with user the same day: hit-dot scoring (lead-3 PIT classes + tally) replaced by the lit-path-ahead encoding; afterglow given a nonzero floor and switched from sum to max; pauses replaced by constant-speed linear interpolation; default first init 2025-11 → 2025-05; rotated flashlight glyph added (scale 1.6 → 1.2). | ✓ |
 | 2026-11-13 | Default `--last-init` 2026-10 → 2026-11 (new NMME init). Regenerated the MP4 (631 frames, 21.0 s); removed the stale `_2025-05_2026-10` output. No rendering change. | ✓ |
 | 2026-12-08 | Default `--last-init` 2026-11 → 2026-12 (new NMME init). Regenerated the MP4 (661 frames, 22.0 s); removed the stale `_2025-05_2026-11` output. No rendering change. | ✓ |
+| 2026-12-08 | Shared provenance mark (`config.add_source_mark`, gray `"0.6"` on the dark background) on every frame; MP4 `comment` metadata and `--stills` PNG metadata added. MP4 regenerated. Also fixed a stale Constants default (2026-10 → 2026-12) and the Outputs frame count. | ✓ |

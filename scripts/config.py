@@ -63,6 +63,34 @@ PLOTS_DIR_RONI_FACTOR_BACKOUT = PLOTS_DIR / "roni_factor_backout"
 PLOTS_DIR_FORECAST_FLASHLIGHT = PLOTS_DIR / "forecast_flashlight"
 
 # ---------------------------------------------------------------------------
+# Figure provenance mark (latest_forecast + forecast_flashlight outputs)
+# ---------------------------------------------------------------------------
+SOURCE_URL = "github.com/mktippett/nmme-enso"
+SOURCE_MARK_FONTSIZE = 6.5
+
+
+def source_mark_text():
+    """Visible provenance string: repo URL + generation date (today)."""
+    from datetime import date
+    return f"{SOURCE_URL} · {date.today().isoformat()}"
+
+
+def add_source_mark(fig, color="0.5"):
+    """Small gray repo URL + generation date in the figure's bottom-right margin.
+
+    Placed in figure coordinates, outside the axes. Call after tight_layout:
+    fig.text artists are not considered by tight_layout, so the mark never
+    shifts the layout.
+    """
+    return fig.text(0.995, 0.005, source_mark_text(), ha="right", va="bottom",
+                    fontsize=SOURCE_MARK_FONTSIZE, color=color)
+
+
+def png_metadata():
+    """Invisible PNG text-chunk metadata for savefig(metadata=...)."""
+    return {"Source": f"https://{SOURCE_URL}", "Comment": source_mark_text()}
+
+# ---------------------------------------------------------------------------
 # Niño-3.4 region
 # ---------------------------------------------------------------------------
 N34_LAT = slice(-5, 5)

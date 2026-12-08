@@ -249,6 +249,7 @@ def main():
 
     fig, ax = plt.subplots(figsize=(13, 7))
     fig.set_facecolor("white")
+    config.add_source_mark(fig)  # figure-level: survives ax.clear() in draw()
 
     def draw(k):
         ax.clear()

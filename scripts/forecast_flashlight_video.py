@@ -215,6 +215,7 @@ def main():
                         bbox=dict(boxstyle="round", facecolor="#1b2030", edgecolor="0.5"))
     fig.text(0.07, 0.03, "━ walked path", color=PATH_COLOR, fontsize=10, va="bottom")
     fig.text(0.20, 0.03, "━ observed path ahead, where the light reaches it", color=LIT_PATH_RGB, fontsize=10, va="bottom")
+    config.add_source_mark(fig, color="0.6")
 
     def draw(tau):
         (src_x, src_y), aim, light = state(tau)
@@ -245,7 +246,7 @@ def main():
         for tau in (float(t) for t in args.stills.split(",")):
             draw(tau)
             out = outdir / f"still_{tau:05.2f}.png"
-            fig.savefig(out, facecolor=BG)
+            fig.savefig(out, facecolor=BG, metadata=config.png_metadata())
             print(f"  wrote {out}")
         return
 
@@ -254,7 +255,8 @@ def main():
 
     config.PLOTS_DIR_FORECAST_FLASHLIGHT.mkdir(parents=True, exist_ok=True)
     out = config.PLOTS_DIR_FORECAST_FLASHLIGHT / f"n34r_seasonal_{inits[0]:%Y-%m}_{inits[-1]:%Y-%m}_nightwalk.mp4"
-    writer = FFMpegWriter(fps=FPS, codec="libx264", extra_args=["-pix_fmt", "yuv420p", "-crf", "20"])
+    writer = FFMpegWriter(fps=FPS, codec="libx264", extra_args=["-pix_fmt", "yuv420p", "-crf", "20"],
+                           metadata={"comment": config.source_mark_text()})
     with writer.saving(fig, out, dpi=100):
         for tau in taus:
             draw(tau)

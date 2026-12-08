@@ -378,7 +378,8 @@ def plot_grid(ds, start, spec, now_idx, date_suffix):
     _place_grid_init(fg, f"Init:\n{_fmt_init(start[now_idx])}")
 
     out = _out_path(spec, "monthly", "grid", date_suffix)
-    fig.savefig(out, dpi=150, bbox_inches="tight")
+    config.add_source_mark(fig)
+    fig.savefig(out, dpi=150, bbox_inches="tight", metadata=config.png_metadata())
     plt.close(fig)
     print(f"  wrote {out}")
 
@@ -429,7 +430,8 @@ def plot_compare(ds, start, avail, model_colors, spec, now_idx, prev_idx, date_s
 
     kind = "seasonal" if seasonal else "monthly"
     out_png = _out_path(spec, kind, "compare", date_suffix)
-    fig.savefig(out_png, dpi=200, format="png")
+    config.add_source_mark(fig)
+    fig.savefig(out_png, dpi=200, format="png", metadata=config.png_metadata())
     plt.close(fig)
     print(f"  wrote {out_png}")
 
@@ -471,7 +473,8 @@ def plot_spread(ds, start, avail, model_colors, spec, now_idx, date_suffix, seas
 
     kind = "seasonal" if seasonal else "monthly"
     out = _out_path(spec, kind, "spread", date_suffix)
-    fig.savefig(out, dpi=200, format="png")
+    config.add_source_mark(fig)
+    fig.savefig(out, dpi=200, format="png", metadata=config.png_metadata())
     plt.close(fig)
     print(f"  wrote {out}")
 
@@ -521,7 +524,8 @@ def plot_spread_synthetic(ds, start, avail, model_colors, spec, now_idx, date_su
 
     kind = "seasonal" if seasonal else "monthly"
     out = _out_path(spec, kind, "spread_synthetic", date_suffix)
-    fig.savefig(out, dpi=200, format="png")
+    config.add_source_mark(fig)
+    fig.savefig(out, dpi=200, format="png", metadata=config.png_metadata())
     plt.close(fig)
     print(f"  wrote {out}")
 
@@ -695,7 +699,8 @@ def plot_strength_probabilities(ds, start, avail, spec, now_idx, date_suffix):
     plt.tight_layout()
 
     out = _out_path(spec, "seasonal", "strength_probabilities", date_suffix)
-    fig.savefig(out, dpi=200, bbox_inches="tight")
+    config.add_source_mark(fig)
+    fig.savefig(out, dpi=200, bbox_inches="tight", metadata=config.png_metadata())
     plt.close(fig)
     print(f"  wrote {out}")
 
@@ -844,7 +849,8 @@ def plot_mean(ds, start, avail, model_colors, spec, now_idx, date_suffix, season
 
     kind = "seasonal" if seasonal else "monthly"
     out = _out_path(spec, kind, "mean", date_suffix)
-    fig.savefig(out, bbox_inches="tight")
+    config.add_source_mark(fig)
+    fig.savefig(out, bbox_inches="tight", metadata=config.png_metadata())
     plt.close(fig)
     print(f"  wrote {out}")
 
